@@ -46,7 +46,7 @@ func SaveURLs(urls []models.URL) error {
 			return fmt.Errorf("failed to create file: %w", err)
 		}
 		defer file.Close()
-	} else {
+	} else if err != nil {
 		return fmt.Errorf("error checking path: %w", err)
 	}
 
