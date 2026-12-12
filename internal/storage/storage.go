@@ -27,3 +27,17 @@ func LoadURLs() ([]models.URL, error) {
 
 	return urlList, nil
 }
+
+func SaveURLs(urls []models.URL) error {
+	data, err := json.MarshalIndent(urls, "", "  ")
+	if err != nil {
+		return fmt.Errorf("failed to marshal into JSON: %w", err)
+	}
+
+	err = os.WriteFile("data/urls.json", data, 0644)
+	if err != nil {
+		return fmt.Errorf("failed to write to file: %w", err)
+	}
+
+	return nil
+}
